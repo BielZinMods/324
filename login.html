@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royale Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#070010;height:100vh;display:flex;justify-content:center;align-items:center;}
+.auth-box{width:380px;background:linear-gradient(180deg,#1a002a,#0b0014);border-radius:35px;padding:30px;border:2px solid #ff00c8;box-shadow:0 0 80px #ff00c8;position:relative;}
+.logo{width:90px;height:90px;border-radius:50%;margin:0 auto 20px auto;border:4px solid #ff00c8;box-shadow:0 0 40px #ff00c8;background:url("logo.png") center/cover no-repeat;}
+.tabs{display:flex;justify-content:center;margin-bottom:25px;}
+.tab{flex:1;text-align:center;padding:10px;cursor:pointer;color:#aaa;font-weight:600;transition:0.3s;}
+.tab.active{color:#ff00c8;border-bottom:2px solid #ff00c8;}
+form{display:none;flex-direction:column;}
+form.active{display:flex;}
+.input-group{margin-bottom:18px;}
+.input-group input{width:100%;padding:12px 15px;border-radius:12px;border:1px solid rgba(255,0,200,0.3);background:rgba(255,0,200,0.05);color:white;outline:none;transition:0.3s;}
+.input-group input:focus{border-color:#ff00c8;box-shadow:0 0 10px #ff00c8;}
+.btn{margin-top:10px;padding:14px;border:none;border-radius:18px;background:linear-gradient(90deg,#ff00c8,#ff4dff);color:white;font-weight:700;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 20px #ff00c8;}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#140022;border:2px solid #ff00c8;padding:25px 30px;border-radius:20px;box-shadow:0 0 60px #ff00c8;color:white;text-align:center;transition:0.3s;z-index:999;}
+.popup.active{transform:translate(-50%,-50%) scale(1);}
+.popup button{margin-top:15px;padding:8px 15px;border:none;border-radius:10px;background:#ff00c8;color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="auth-box">
+<div class="logo"></div>
+
+<div class="tabs">
+<div class="tab active" onclick="switchTab('login')">Login</div>
+<div class="tab" onclick="switchTab('register')">Registrar</div>
+</div>
+
+<form id="login" class="active">
+<div class="input-group"><input type="text" placeholder="Usuário"></div>
+<div class="input-group"><input type="password" placeholder="Senha"></div>
+<button type="button" class="btn" onclick="login()">ENTRAR</button>
+</form>
+
+<form id="register">
+<div class="input-group"><input type="text" id="regUser" placeholder="Usuário"></div>
+<div class="input-group"><input type="password" id="regPass" placeholder="Senha"></div>
+<div class="input-group"><input type="text" id="regKey" placeholder="Key de Acesso"></div>
+<button type="button" class="btn" onclick="register()">CRIAR CONTA</button>
+</form>
+</div>
+
+<div class="popup" id="popup">
+<div id="popupMsg"></div>
+<button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+function switchTab(tab){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('form').forEach(f=>f.classList.remove('active'));
+if(tab==='login'){document.querySelectorAll('.tab')[0].classList.add('active');document.getElementById('login').classList.add('active');}
+else{document.querySelectorAll('.tab')[1].classList.add('active');document.getElementById('register').classList.add('active');}
+}
+
+function login(){
+let user=document.querySelector("#login input[type='text']").value.trim();
+let pass=document.querySelector("#login input[type='password']").value.trim();
+if(user===""||pass===""){showPopup("❌ Preencha usuário e senha.");return;}
+localStorage.setItem("logado","true");
+window.location.href="RoyalMenu.html";
+}
+
+function register(){
+const key=document.getElementById("regKey").value.trim();
+let periodo="";
+if(key==="KEY-t895LQkXEOM7"){periodo="7 dias (Semanal)";}
+else if(key==="KEY-LnABIF02Asn8"){periodo="30 dias (Mensal)";}
+else if(key==="KEY-iy5J6pWurigIY9T"){periodo="Acesso Permanente";}
+else{showPopup("❌ Key inválida ou não informada.");return;}
+showPopup("✅ Registrado com sucesso!<br><br>Acesso liberado por:<br><b>"+periodo+"</b>");
+}
+
+function showPopup(msg){document.getElementById("popupMsg").innerHTML=msg;document.getElementById("popup").classList.add("active");}
+function closePopup(){document.getElementById("popup").classList.remove("active");}
+</script>
+</body>
+</html>

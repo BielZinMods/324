@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royale Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#070010;height:100vh;display:flex;justify-content:center;align-items:center;}
+.app{width:380px;background:linear-gradient(180deg,#1a002a,#0b0014);border-radius:35px;padding:25px;border:2px solid #ff00c8;box-shadow:0 0 80px #ff00c8;position:relative;}
+.close{position:absolute;top:15px;right:20px;color:white;font-size:20px;cursor:pointer;}
+.avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 15px auto;border:4px solid #ff00c8;box-shadow:0 0 40px #ff00c8;background:url("logo.png") center/cover no-repeat;}
+.title{text-align:center;color:#ff00c8;font-weight:700;font-size:20px;margin-bottom:20px;}
+.card{background:rgba(255,0,200,0.05);border:1px solid rgba(255,0,200,0.3);border-radius:18px;padding:15px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;transition:0.3s;}
+.card.active{box-shadow:0 0 20px #ff00c8;border-color:#ff00c8;}
+.card-text span:first-child{color:white;font-weight:600;display:block;}
+.card-text span:last-child{color:#ff00c8;font-size:12px;}
+.card.maintenance{border-color:#ff0000;background:rgba(255,0,0,0.08);}
+.card.maintenance span{color:#ff4444 !important;}
+.switch{position:relative;width:45px;height:22px;}
+.switch input{display:none;}
+.slider{position:absolute;width:100%;height:100%;background:#444;border-radius:20px;cursor:pointer;transition:0.3s;}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;background:white;border-radius:50%;transition:0.3s;}
+input:checked+.slider{background:#ff00c8;box-shadow:0 0 10px #ff00c8;}
+input:checked+.slider:before{transform:translateX(23px);}
+.terminal{background:black;color:#00ff88;height:140px;padding:10px;border-radius:12px;font-family:monospace;font-size:12px;overflow:auto;margin-bottom:10px;white-space:pre-line;}
+.progress{height:6px;background:#222;border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.bar{height:100%;width:0%;background:#ff00c8;transition:0.2s;}
+.percent{text-align:right;color:#ff00c8;font-size:12px;margin-bottom:15px;}
+.action{width:100%;padding:15px;border:none;border-radius:18px;background:linear-gradient(90deg,#ff00c8,#ff4dff);color:white;font-weight:700;cursor:pointer;transition:0.3s;}
+.action:hover{transform:scale(1.05);box-shadow:0 0 25px #ff00c8;}
+</style>
+</head>
+<body>
+
+<div class="app">
+<div class="close" onclick="logout()">✕</div>
+<div class="avatar"></div>
+<div class="title">Royale Menu</div>
+
+<div class="card"><div class="card-text"><span>Modo Turbo</span><span>Performance Máxima</span></div>
+<label class="switch"><input type="checkbox" onchange="this.closest('.card').classList.toggle('active')"><span class="slider"></span></label></div>
+
+<div class="card"><div class="card-text"><span>Elixir</span><span>Recurso Especial</span></div>
+<label class="switch"><input type="checkbox" onchange="this.closest('.card').classList.toggle('active')"><span class="slider"></span></label></div>
+
+<div class="card maintenance"><div class="card-text"><span>✕ Look Cards</span><span>Manutenção</span></div>
+<label class="switch"><span class="slider"></span></label></div>
+
+<div class="terminal" id="terminal">> aguardando execução...</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="percent" id="percent">0%</div>
+<button class="action" onclick="executar()">EXECUTAR</button>
+</div>
+
+<script>
+if(localStorage.getItem("logado")!=="true"){window.location.href="login.html";}
+function logout(){localStorage.removeItem("logado");window.location.href="login.html";}
+async function executar(){
+let terminal=document.getElementById("terminal");
+let bar=document.getElementById("bar");
+let percent=document.getElementById("percent");
+terminal.innerHTML="";bar.style.width="0%";percent.innerText="0%";
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+let logs=["> preparando ambiente...","> carregando módulos...","> verificando sistema...","> sincronizando dados..."];
+for(let l of logs){terminal.innerHTML+=l+"\n";await delay(600);}
+for(let i=1;i<=100;i++){bar.style.width=i+"%";percent.innerText=i+"%";await delay(30);}
+terminal.innerHTML+="> processo concluído.\n";
+}
+</script>
+</body>
+</html>
